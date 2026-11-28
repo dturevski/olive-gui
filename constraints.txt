@@ -5,7 +5,9 @@ certifi==2026.10.18
 charset-normalizer==3.4.4
 idna==3.15
 jsonschema-specifications==2025.9.1
-PyQt5-Qt5==5.15.17
+# Qt runtime wheels have different release versions on Windows.
+PyQt5-Qt5==5.15.2; sys_platform == "win32"
+PyQt5-Qt5==5.15.17; sys_platform != "win32"
 PyQt5_sip==12.17.1
 referencing==0.37.0
 rpds-py==0.28.0

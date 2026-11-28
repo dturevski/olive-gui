@@ -12,7 +12,8 @@ Olive is named after the fictional character Olive Oyl, the girlfriend of Popeye
 
 ### Installing from Git (Windows/Linux/macOS)
 
-The prerequisites are Python 3 (with pip), Git, and Make. Clone the repository and create a virtual environment:
+The prerequisites are Python 3.12 (with pip), Git, and Make. Python 3.14 is
+not supported by the current OCR NumPy dependency range. Clone the repository and create a virtual environment:
 
 ```
 git clone https://github.com/dturevski/olive-gui.git
@@ -20,6 +21,9 @@ cd olive-gui
 python3 -m venv venv
 source venv/bin/activate
 ```
+On Windows, create and activate the environment with `py -3.12 -m venv venv`
+and `venv\Scripts\activate` instead.
+
 Then run:
 
 ```
