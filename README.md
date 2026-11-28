@@ -82,3 +82,14 @@ saving, so comments and formatting survive when no write is needed. A rewritten
 file uses Olive's YAML formatting and does not preserve comments.
 
 Shared Python library packaging and APIs: [yacpdb-common](yacpdb/README.md).
+
+### Paste a chess diagram
+
+Paste a screenshot into the FEN field using the keyboard shortcut, its context
+menu, or the camera icon. Recognition runs locally in the background and updates
+the board without starting another action. Text paste continues to work as usual.
+The screenshot should show a diagram with White at the bottom; surrounding text
+is ignored. Check the recognized position before using it. If recognition fails,
+or you edit the position while it runs, your current position is preserved.
+Images are limited to 1 MiB (after clipboard PNG encoding) and 16 million pixels.
+The desktop requirements include the OCR runtime and the model ships with Olive.

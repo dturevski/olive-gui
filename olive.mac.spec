@@ -17,6 +17,7 @@ a = Analysis(
         ('yacpdb/indexer/indexer.md', 'yacpdb/indexer'),
         ('yacpdb/schemas/*', 'yacpdb/schemas'),
         ('yacpdb/resources', 'yacpdb/resources'),
+        ('yacpdb/ocr_models', 'yacpdb/ocr_models'),
     ],
     hiddenimports=['base', 'gui', 'resources', 'model', 'yacpdb.board', 'popeye', 'chest', 'conf', 'lang', 'options', 'pbm', 'fancy', 'validate'],
     hookspath=[],

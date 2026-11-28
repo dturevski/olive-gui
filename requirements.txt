@@ -13,3 +13,7 @@ PyYAML==6.0.3
 reportlab==4.4.4
 requests==2.33.0
 Unidecode==1.4.0
+
+# Local chess diagram recognition (OpenCV DNN).
+numpy>=1.24,<2.3
+opencv-python-headless==5.1.0.95

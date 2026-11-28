@@ -1130,3 +1130,113 @@ CO_Of:
   ru: задачи
   de: der Komposition
   ro: a
+
+# Chess diagram recognition
+OCR_Title:
+  en: Chess diagram recognition
+  rs: Препознавање шаховског дијаграма
+  ru: Распознавание шахматной диаграммы
+  de: Schachdiagramm erkennen
+  ro: Recunoașterea diagramei de șah
+OCR_Hint:
+  en: Paste a chess board screenshot here
+  rs: Налепите снимак екрана шаховског дијаграма овде
+  ru: Вставьте сюда снимок шахматной диаграммы
+  de: Hier einen Screenshot eines Schachdiagramms einfügen
+  ro: Lipiți aici o captură de ecran a diagramei de șah
+OCR_Busy:
+  en: Recognizing chess diagram…
+  rs: Препознавање шаховског дијаграма…
+  ru: Распознавание шахматной диаграммы…
+  de: Schachdiagramm wird erkannt…
+  ro: Se recunoaște diagrama de șah…
+OCR_Error_not_found:
+  en: Could not find a chess board. Try cropping closer to the diagram.
+  rs: Шаховска табла није пронађена. Покушајте да исечете слику ближе дијаграму.
+  ru: Не удалось найти шахматную доску. Попробуйте обрезать изображение ближе к диаграмме.
+  de: Kein Schachbrett gefunden. Schneiden Sie das Bild enger um das Diagramm zu.
+  ro: Nu s-a găsit tabla de șah. Încercați să decupați imaginea mai aproape de diagramă.
+OCR_Error_size:
+  en: Paste an image no larger than 1 MB.
+  rs: Налепите слику величине до 1 MB.
+  ru: Вставьте изображение размером не более 1 МБ.
+  de: Fügen Sie ein Bild mit höchstens 1 MB ein.
+  ro: Lipiți o imagine de cel mult 1 MB.
+OCR_Error_dimensions:
+  en: Image dimensions are too large.
+  rs: Димензије слике су превелике.
+  ru: Размеры изображения слишком велики.
+  de: Die Bildabmessungen sind zu groß.
+  ro: Dimensiunile imaginii sunt prea mari.
+OCR_Error_small:
+  en: The diagram is too small to recognize.
+  rs: Дијаграм је премали за препознавање.
+  ru: Диаграмма слишком мала для распознавания.
+  de: Das Diagramm ist zu klein für die Erkennung.
+  ro: Diagrama este prea mică pentru recunoaștere.
+OCR_Error_unreadable:
+  en: Could not read this image. Paste a PNG or JPEG screenshot.
+  rs: Слика није читљива. Налепите снимак екрана у PNG или JPEG формату.
+  ru: Не удалось прочитать изображение. Вставьте снимок экрана в формате PNG или JPEG.
+  de: Das Bild konnte nicht gelesen werden. Fügen Sie einen Screenshot im PNG- oder JPEG-Format ein.
+  ro: Imaginea nu a putut fi citită. Lipiți o captură de ecran PNG sau JPEG.
+OCR_Error_result:
+  en: The recognition model returned an unsupported result.
+  rs: Модел за препознавање је вратио неподржан резултат.
+  ru: Модель распознавания вернула неподдерживаемый результат.
+  de: Das Erkennungsmodell hat ein nicht unterstütztes Ergebnis geliefert.
+  ro: Modelul de recunoaștere a returnat un rezultat neacceptat.
+OCR_Error_confidence:
+  en: Could not recognize the pieces confidently. Try a clearer diagram.
+  rs: Фигуре нису поуздано препознате. Покушајте са јаснијим дијаграмом.
+  ru: Не удалось уверенно распознать фигуры. Попробуйте более чёткую диаграмму.
+  de: Die Figuren konnten nicht zuverlässig erkannt werden. Versuchen Sie ein deutlicheres Diagramm.
+  ro: Piesele nu au putut fi recunoscute cu încredere. Încercați o diagramă mai clară.
+OCR_Error_unavailable:
+  en: Chess recognition is unavailable. Please try again later.
+  rs: Препознавање шаховских дијаграма није доступно. Покушајте поново касније.
+  ru: Распознавание шахматных диаграмм недоступно. Повторите попытку позже.
+  de: Die Schachdiagrammerkennung ist nicht verfügbar. Versuchen Sie es später erneut.
+  ro: Recunoașterea diagramelor de șah nu este disponibilă. Încercați din nou mai târziu.
+OCR_Undo:
+  en: Undo
+  rs: Опозови
+  ru: Отменить
+  de: Rückgängig
+  ro: Anulează
+OCR_Redo:
+  en: Redo
+  rs: Понови
+  ru: Повторить
+  de: Wiederholen
+  ro: Refă
+OCR_Cut:
+  en: Cut
+  rs: Исеци
+  ru: Вырезать
+  de: Ausschneiden
+  ro: Decupează
+OCR_Copy:
+  en: Copy
+  rs: Копирај
+  ru: Копировать
+  de: Kopieren
+  ro: Copiază
+OCR_Paste:
+  en: Paste
+  rs: Налепи
+  ru: Вставить
+  de: Einfügen
+  ro: Lipește
+OCR_Delete:
+  en: Delete
+  rs: Обриши
+  ru: Удалить
+  de: Löschen
+  ro: Șterge
+OCR_Select_all:
+  en: Select all
+  rs: Изабери све
+  ru: Выделить всё
+  de: Alles auswählen
+  ro: Selectează tot

@@ -22,6 +22,7 @@ from conf import Conf, ConfigurationError
 from configuration import ConfigurationController, format_errors
 import fancy
 from lang import Lang
+from widgets.ocr_fen_edit import OcrFenEdit
 import yacpdb.legacy.chess
 import yacpdb.legacy.popeye
 import model
@@ -1114,16 +1115,18 @@ class AboutDialog(QtWidgets.QDialog):
 
 
 
-class FenView(QtWidgets.QLineEdit):
+class FenView(OcrFenEdit):
 
     def __init__(self, mainframe):
         super(FenView, self).__init__()
         self.parent = mainframe
         self.skipModelChanged = False
+        Mainframe.sigWrapper.sigLangChanged.connect(self.onLangChanged)
         Mainframe.sigWrapper.sigModelChanged.connect(self.onModelChanged)
         self.textChanged.connect(self.onTextChanged)
 
     def onModelChanged(self):
+        self.invalidateRecognition()
         if self.skipModelChanged:
             return
         self.skipModelChanged = True
