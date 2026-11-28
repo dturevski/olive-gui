@@ -15,6 +15,6 @@ typing_extensions==4.15.0
 urllib3==2.8.0
 
 # Indirect binary-build dependencies.
-altgraph==0.17.4
+altgraph==0.17.5
 packaging==25.0
 pyinstaller-hooks-contrib==2025.9
