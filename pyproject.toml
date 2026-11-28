@@ -4,12 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yacpdb-common"
-version = "0.2.2"
+version = "0.3.0"
 readme = "yacpdb/README.md"
 license = {file = "LICENSE.txt"}
 description = "Shared chess composition model, schemas, validation and query language"
 requires-python = ">=3.8"
 dependencies = ["PyYAML>=5.3", "jsonschema>=3.2", "ply>=3.11", "Unidecode>=1.1", "Markdown>=3.2", "PyMySQL>=0.9"]
+
+[project.optional-dependencies]
+ocr = ["numpy>=1.24,<2.3", "opencv-python-headless==5.1.0.95", "Pillow>=10,<14"]
 
 [project.scripts]
 yacpdb-validate = "yacpdb.validation:main"
@@ -22,5 +25,5 @@ include = ["yacpdb", "yacpdb.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-yacpdb = ["README.md", "schemas/*.json", "schemas/*.md", "resources/*.txt", "resources/*.yaml"]
+yacpdb = ["README.md", "schemas/*.json", "schemas/*.md", "resources/*.txt", "resources/*.yaml", "ocr_models/*"]
 "yacpdb.indexer" = ["indexer.md"]

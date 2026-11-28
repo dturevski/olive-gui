@@ -15,12 +15,12 @@ class CommonPackageTest(unittest.TestCase):
         script = '''
 import logging, os, sys
 cwd, path, handlers = os.getcwd(), list(sys.path), list(logging.getLogger().handlers)
-import yacpdb.board, yacpdb.model, yacpdb.validation
+import yacpdb.board, yacpdb.model, yacpdb.validation, yacpdb.chess_ocr
 import yacpdb.indexer.metadata, yacpdb.indexer.ql, yacpdb.indexer.cruncher
 assert os.getcwd() == cwd
 assert sys.path == path
 assert logging.getLogger().handlers == handlers
-assert not ({'base', 'gui', 'model', 'board', 'PyQt5'} & sys.modules.keys())
+assert not ({'base', 'gui', 'model', 'board', 'PyQt5', 'cv2', 'numpy', 'PIL'} & sys.modules.keys())
 assert not os.listdir(cwd), os.listdir(cwd)
 '''
         with tempfile.TemporaryDirectory() as directory:

@@ -12,6 +12,7 @@ a = Analysis(
         ('yacpdb/indexer/indexer.md', 'yacpdb/indexer'),
         ('yacpdb/schemas', 'yacpdb/schemas'),
         ('yacpdb/resources', 'yacpdb/resources'),
+        ('yacpdb/ocr_models', 'yacpdb/ocr_models'),
     ],
     hiddenimports=[
         'base', 'yacpdb.board', 'chest', 'conf', 'fancy', 'gui', 'lang', 'model',

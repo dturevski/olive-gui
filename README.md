@@ -12,7 +12,8 @@ Olive is named after the fictional character Olive Oyl, the girlfriend of Popeye
 
 ### Installing from Git (Windows/Linux/macOS)
 
-The prerequisites are Python 3 (with pip), Git, and Make. Clone the repository and create a virtual environment:
+The prerequisites are Python 3.12 (with pip), Git, and Make. Python 3.14 is
+not supported by the current OCR NumPy dependency range. Clone the repository and create a virtual environment:
 
 ```
 git clone https://github.com/dturevski/olive-gui.git
@@ -20,6 +21,9 @@ cd olive-gui
 python3 -m venv venv
 source venv/bin/activate
 ```
+On Windows, create and activate the environment with `py -3.12 -m venv venv`
+and `venv\Scripts\activate` instead.
+
 Then run:
 
 ```
@@ -82,3 +86,14 @@ saving, so comments and formatting survive when no write is needed. A rewritten
 file uses Olive's YAML formatting and does not preserve comments.
 
 Shared Python library packaging and APIs: [yacpdb-common](yacpdb/README.md).
+
+### Paste a chess diagram
+
+Paste a screenshot into the FEN field using the keyboard shortcut, its context
+menu, or the camera icon. Recognition runs locally in the background and updates
+the board without starting another action. Text paste continues to work as usual.
+The screenshot should show a diagram with White at the bottom; surrounding text
+is ignored. Check the recognized position before using it. If recognition fails,
+or you edit the position while it runs, your current position is preserved.
+Images are limited to 1 MiB (after clipboard PNG encoding) and 16 million pixels.
+The desktop requirements include the OCR runtime and the model ships with Olive.

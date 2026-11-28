@@ -15,7 +15,7 @@ resources.py: resources/olive.qrc
 	$(RCC) -o resources.py resources/olive.qrc
 
 dist/olive.exe: clean resources.py
-	$(PYINST) -p ./ --onefile --collect-data yacpdb --noconsole --icon resources/icons/olive.ico olive.py
+	$(PYINST) olive.win.spec
 
 clean:
 	rm -rf dist/

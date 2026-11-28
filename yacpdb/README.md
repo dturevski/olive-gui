@@ -6,6 +6,7 @@ the desktop GUI, configuration/startup, Qt and exporters are excluded.
 
 ## Public interfaces
 
+- `yacpdb.chess_ocr`: local screenshot recognition with the optional `ocr` extra.
 - `yacpdb.board`: board and piece model; packaged fairy-piece and font data.
 - `yacpdb.model`: shared entry helpers, normalization and Popeye transformations.
 - `yacpdb.entry`: YAML entry loading, conversion and transliteration.
@@ -76,3 +77,19 @@ package with `python -I /path/to/olive-gui/tests/unit/common_package.py`.
 Frozen desktop builds include `yacpdb` data in their specs and Windows build
 command. The old py2exe-only setup script is named `setup_py2exe.py` so it cannot
 interfere with modern library builds.
+
+## Chess diagram recognition
+
+Install `yacpdb-common[ocr]` to enable `yacpdb.chess_ocr.recognize(image_bytes)`.
+It returns a list of piece-placement FEN strings, with the first detected diagram
+first. `RecognitionError` (a `ValueError`) exposes a stable `code` for translated
+presentation and an English diagnostic for web consumers. Other runtime failures
+should be presented as recognition unavailability, without library exception text.
+
+Images and derived crops stay in memory. Inputs are limited to 1 MiB and 16 million
+pixels. Recognition assumes White at the bottom and does not enforce chess
+legality or add missing kings. The pretrained Fenshot ONNX model, MIT licenses
+and provenance are packaged in `yacpdb/ocr_models/`. OpenCV DNN loads the model
+lazily once per process and serializes inference. Importing the module itself
+does not load OpenCV, NumPy or Pillow. No external service or model download is
+needed. The extra leaves non-OCR consumers free of image runtime dependencies.
