@@ -302,6 +302,30 @@ class PublishedInId(Predicate):
             [int(params[0])], [])
 
 
+class Reprint(Predicate):
+
+    def validate(self, params):
+        super().validate(params)
+        if params[2] != Domain.wildcard:
+            value = str(params[2])
+            datetime.strptime(value, {4: '%Y', 7: '%Y-%m', 10: '%Y-%m-%d'}[len(value)])
+            PublishedAfter.normalize_date(self, value)
+
+    def sql(self, params, cmp, ord):
+        conditions, values = ["e.type='source'"], []
+        for column, value in zip(('e.name', 'e.subtype'), params[:2]):
+            if value != Domain.wildcard:
+                conditions.append(column + ' like %s')
+                values.append(value)
+        if params[2] != Domain.wildcard:
+            conditions.append('r.published_after > %s')
+            values.append(PublishedAfter.normalize_date(self, str(params[2])))
+        return Query(
+            'p2.id in (select r.problem_id from reprints r '
+            'join entities e on e.entity_id=r.entity_id where ' +
+            ' and '.join(conditions) + ')', values, [])
+
+
 class ReprintType(Predicate):
 
     def __init__(self, name, params):

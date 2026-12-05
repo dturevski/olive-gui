@@ -171,6 +171,23 @@ Same meaning as in the YACPDB search form. Metadata predicates do not involve an
 
 	Same as `Entity("source", name)`
 	
+* `Reprint(STRING name, STRING type, DATE publishedAfter)`
+
+    Matches entries with at least one reprint satisfying all three filters.
+    **type** is the source entity's type, for example `solving event`.
+    Each parameter accepts `*` to omit that filter. Name and type also accept
+    SQL LIKE patterns (`%` for any sequence, `_` for one character).
+    Dates follow `PublishedAfter`: `YYYY` means after December 31 of the previous
+    year, `YYYY-MM` means after the last day of the previous month, and
+    `YYYY-MM-DD` means strictly after that day. A partial reprint date uses its
+    earliest day (January 1 for a year, the first of the month, or the start
+    year for a year span). Undated reprints match only when the date filter is `*`.
+    Original publications are excluded. Multiple matching reprints return an entry once.
+
+    `Reprint(*, 'solving event', '2025')` finds solving use since January 1, 2025.
+    `Reprint("International Solving Contest", *, '2025') AND NOT Reprint("International Solving Contest", *, '2026')`
+    finds entries used in ISC in 2025 with no ISC use in 2026 or later.
+
 * `ReprintType(STRING type)`
 
     Matches entries with at least one of the reprints having the type **type**. The primary purpose of this 

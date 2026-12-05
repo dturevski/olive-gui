@@ -22,6 +22,12 @@ and ends any previous read transaction. `Connection.get()` within transaction
 work never reconnects automatically. New connections explicitly use UTF-8 and
 disable autocommit. `Connection.discard()` removes a failed cached session.
 
+Version 0.3.1 adds `Reprint(STRING name, STRING type, DATE publishedAfter)` to
+the QL metadata predicates. It requires the wiki's derived `reprints` table
+(migration 2-4 and `tools/rebuild_reprints.php`). Each parameter accepts `*`;
+name/type support SQL LIKE patterns and the date follows `PublishedAfter`.
+All filters match one reprint occurrence, using the current source entity type.
+
 Importing these modules does not change cwd or sys.path, configure logging,
 load desktop settings, or require Qt. Data files are resolved relative to the
 installed package. Parser construction writes no tables or debug output.

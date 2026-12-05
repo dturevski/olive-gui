@@ -44,6 +44,54 @@ class MetadataQueryTestCase(unittest.TestCase):
         return sorted(row[0] for row in rows)
 
 
+class TestReprintPredicate(MetadataQueryTestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.db.executescript('''
+            ALTER TABLE entities ADD subtype TEXT;
+            INSERT INTO entities VALUES
+                (10, 'source', 'International Solving Contest', 'solving event'),
+                (11, 'source', 'Magazine', 'magazine'),
+                (12, 'source', 'Unknown type', NULL);
+            CREATE TABLE reprints (problem_id INTEGER, position INTEGER,
+                                   entity_id INTEGER, published_after TEXT);
+            INSERT INTO reprints VALUES
+                (1, 0, 10, '2025-01-01'), (1, 1, 10, '2025-05-10'),
+                (2, 0, 10, '2025-02-01'), (2, 1, 10, '2026-01-01'),
+                (3, 0, 10, '2024-12-31'), (3, 1, 11, '2025-04-01'),
+                (4, 0, 10, NULL), (5, 0, 12, '2025-01-01');
+        ''')
+
+    def test_requested_queries_and_same_occurrence(self):
+        self.assertEqual(self.matches("Reprint(*, 'solving event', '2025')"), [1, 2])
+        self.assertEqual(self.matches('Reprint("International Solving Contest", *, "2025") '
+                                     'AND NOT Reprint("International Solving Contest", *, "2026")'), [1])
+        self.assertEqual(self.matches("Reprint('International%', 'solving%', '2025')"), [1, 2])
+        self.assertEqual(self.matches("Reprint('Mag_zine', *, *)"), [3])
+
+    def test_wildcards_and_missing_values(self):
+        self.assertEqual(self.matches('Reprint(*, *, *)'), [1, 2, 3, 4, 5])
+        self.assertEqual(self.matches("Reprint(*, *, '2025')"), [1, 2, 3, 5])
+        self.assertEqual(self.matches("Reprint(*, 'solving event', *)"), [1, 2, 3, 4])
+        self.assertEqual(self.matches('NOT Reprint(*, *, *)'), [6])
+
+    def test_date_boundaries_and_validation(self):
+        self.assertEqual(self.matches("Reprint(*, 'solving event', '2025-05')"), [1, 2])
+        self.assertEqual(self.matches("Reprint(*, 'solving event', '2025-05-10')"), [2])
+        self.assertEqual(self.matches('Reprint(*, *, 2025)'), [1, 2, 3, 5])
+        for date in ('2025-13', '2025-02-29', 'bad', '2025%'):
+            with self.subTest(date=date), self.assertRaises(ValueError):
+                self.query("Reprint(*, *, '%s')" % date)
+
+    def test_parameters_are_bound_and_documented(self):
+        query = self.query('Reprint("Name\' OR 1=1 --%", *, *)')
+        self.assertEqual(query.ps, ["Name' OR 1=1 --%"])
+        self.assertNotIn(query.ps[0], query.q)
+        self.assertIn('Reprint()', self.storage.getEditorTypeAheads())
+        self.assertIn('Reprint', self.storage.getDocumentation())
+
+
 class TestPersonPredicates(MetadataQueryTestCase):
 
     def test_roles_parse_and_validate(self):
