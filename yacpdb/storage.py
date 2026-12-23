@@ -237,6 +237,11 @@ class Dao:
             # 'q':lastExecuted
         }
 
+    def search_yaml(self, query, params, limit):
+        with Connection.get().cursor() as cursor:
+            cursor.execute(query + " limit %s", params + (limit,))
+            return [row["yaml"] for row in cursor]
+
     def findByFen(self, fen):
         return scalar("select id from problems2 where fen=%s", (fen,))
 

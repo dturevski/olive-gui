@@ -22,6 +22,12 @@ and ends any previous read transaction. `Connection.get()` within transaction
 work never reconnects automatically. New connections explicitly use UTF-8 and
 disable autocommit. `Connection.discard()` removes a failed cached session.
 
+Since 0.3.2, a validated QL expression's `expr.sql(storage).execute_yaml(limit)`
+returns up to `limit` stored YAML strings. It runs the same predicate setup as
+`execute(page)` and skips display conversion and total counting. Callers that
+require a complete collection can request one row above their maximum and
+reject an oversized result.
+
 Version 0.3.1 adds `Reprint(STRING name, STRING type, DATE publishedAfter)` to
 the QL metadata predicates. It requires the wiki's derived `reprints` table
 (migration 2-4 and `tools/rebuild_reprints.php`). Each parameter accepts `*`;

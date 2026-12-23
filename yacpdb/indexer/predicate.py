@@ -41,14 +41,25 @@ class Query:
         self.q, self.ps, self.ts = q, ps, ts
         self.preExecute = []
 
-    def __str__(self):
+    def _select(self, columns):
         ts = ["problems2 p2 join yaml y on p2.id=y.problem_id"] + sorted(set(self.ts))
-        return "select SQL_CALC_FOUND_ROWS y.*, p2.ash from\n" + " join\n".join(ts) + "\nwhere " + self.q
+        return "select " + columns + " from\n" + " join\n".join(ts) + "\nwhere " + self.q
 
-    def execute(self, page):
+    def __str__(self):
+        return self._select("SQL_CALC_FOUND_ROWS y.*, p2.ash")
+
+    def _prepare(self):
         for (q, ps) in self.preExecute:
             storage.commit(q, ps)
+
+    def execute(self, page):
+        self._prepare()
         return storage.dao.search(str(self), tuple(self.ps), page)
+
+    def execute_yaml(self, limit):
+        """Return up to limit stored YAML documents without display enrichment."""
+        self._prepare()
+        return storage.dao.search_yaml(self._select("y.yaml"), tuple(self.ps), limit)
 
 
 class Predicate:
